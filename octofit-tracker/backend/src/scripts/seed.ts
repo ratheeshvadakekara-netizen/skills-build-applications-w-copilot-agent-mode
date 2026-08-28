@@ -4,7 +4,7 @@ import { Team } from '../models/Team';
 import { Activity } from '../models/Activity';
 import { Workout } from '../models/Workout';
 
-const connectionString = process.env.MONGODB_URI || 'mongodb://localhost:27017/octofit-tracker';
+const connectionString = process.env.MONGODB_URI || 'mongodb://localhost:27017/octofit_db';
 
 /**
  * Seed the octofit_db database with test data
