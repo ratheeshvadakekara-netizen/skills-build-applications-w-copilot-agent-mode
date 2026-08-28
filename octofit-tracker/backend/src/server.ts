@@ -2,6 +2,7 @@ import express, { Express } from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import { connectDB } from './config/database';
+import { seedDatabase } from './scripts/seed';
 import usersRouter from './routes/users';
 import teamsRouter from './routes/teams';
 import activitiesRouter from './routes/activities';
@@ -39,9 +40,6 @@ const corsOptions = {
 app.use(cors(corsOptions));
 app.use(express.json());
 
-// Connect to MongoDB
-connectDB();
-
 // Health check endpoint
 app.get('/api/health', (req, res) => {
   res.json({
@@ -60,9 +58,25 @@ app.use('/api/activities', activitiesRouter);
 app.use('/api/workouts', workoutsRouter);
 app.use('/api/leaderboard', leaderboardRouter);
 
-app.listen(PORT, () => {
-  console.log(`✅ Server running on ${API_URL}`);
-  console.log(`📍 Port: ${PORT}`);
-  console.log(`🌐 Codespaces Mode: ${!!process.env.CODESPACE_NAME}`);
-  console.log(`🌐 CORS Origins: ${corsOrigins.join(', ')}`);
-});
+// Connect to MongoDB and start server
+(async () => {
+  try {
+    await connectDB();
+    
+    // Seed database in development mode
+    if (process.env.NODE_ENV === 'development') {
+      console.log('🌱 Seeding database with test data...');
+      await seedDatabase(false); // false = don't disconnect after seeding
+    }
+    
+    app.listen(PORT, () => {
+      console.log(`✅ Server running on ${API_URL}`);
+      console.log(`📍 Port: ${PORT}`);
+      console.log(`🌐 Codespaces Mode: ${!!process.env.CODESPACE_NAME}`);
+      console.log(`🌐 CORS Origins: ${corsOrigins.join(', ')}`);
+    });
+  } catch (error) {
+    console.error('Failed to start server:', error);
+    process.exit(1);
+  }
+})();

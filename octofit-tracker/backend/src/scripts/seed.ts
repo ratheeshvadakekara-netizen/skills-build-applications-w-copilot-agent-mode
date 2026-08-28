@@ -8,11 +8,17 @@ const connectionString = process.env.MONGODB_URI || 'mongodb://localhost:27017/o
 
 /**
  * Seed the octofit_db database with test data
+ * @param disconnectAfter - If true, disconnects from MongoDB after seeding (default: true for CLI usage)
  */
-async function seedDatabase() {
+export async function seedDatabase(disconnectAfter: boolean = true) {
   try {
-    await mongoose.connect(connectionString);
-    console.log('✅ Connected to MongoDB');
+    // Only connect if not already connected (allows server.ts to reuse existing connection)
+    if (mongoose.connection.readyState === 0) {
+      await mongoose.connect(connectionString);
+      console.log('✅ Connected to MongoDB');
+    } else {
+      console.log('✅ Using existing MongoDB connection');
+    }
 
     // Clear existing data
     await User.deleteMany({});
@@ -139,11 +145,23 @@ async function seedDatabase() {
     console.log('✅ Created 3 test workouts');
 
     console.log('✅ Database seeding complete!');
-    await mongoose.disconnect();
+    
+    // Only disconnect if this is a CLI invocation (disconnectAfter = true)
+    if (disconnectAfter) {
+      await mongoose.disconnect();
+      console.log('✅ Disconnected from MongoDB');
+    }
   } catch (error) {
     console.error('❌ Error seeding database:', error);
-    process.exit(1);
+    if (disconnectAfter) {
+      process.exit(1);
+    } else {
+      throw error; // Re-throw for server startup to handle
+    }
   }
 }
 
-seedDatabase();
+// CLI invocation - run with disconnection
+if (require.main === module) {
+  seedDatabase(true);
+}
