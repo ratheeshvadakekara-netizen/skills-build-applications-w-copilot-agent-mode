@@ -1,0 +1,84 @@
+.leaderboard-container {
+  padding: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.leaderboard-container h1 {
+  color: #333;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+}
+
+.leaderboard-table {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.leaderboard-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.leaderboard-table thead {
+  background-color: #f5f5f5;
+  border-bottom: 2px solid #ddd;
+}
+
+.leaderboard-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: bold;
+  color: #333;
+}
+
+.leaderboard-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.leaderboard-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.leaderboard-table tbody tr.top-rank {
+  background-color: #fff8e1;
+  font-weight: bold;
+}
+
+.leaderboard-table .rank {
+  color: #FFB300;
+  font-weight: bold;
+}
+
+.leaderboard-table .user-name {
+  color: #0066cc;
+}
+
+.leaderboard-table .calories {
+  color: #FF6B6B;
+  font-weight: bold;
+}
+
+.leaderboard-table .activities {
+  color: #4CAF50;
+}
+
+.leaderboard-table .distance {
+  color: #9C27B0;
+}
+
+.leaderboard-table .no-data {
+  text-align: center;
+  color: #999;
+  padding: 2rem !important;
+}
+
+.leaderboard-container.error {
+  color: #d32f2f;
+  padding: 1rem;
+  background-color: #ffebee;
+  border-radius: 4px;
+}
